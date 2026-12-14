@@ -1,6 +1,6 @@
 require("dotenv").config()
 let app = require("./scr/app")
-let connectDB = require("./config/db")
+let connectDB = require("./scr/config/db")
 
 connectDB()
 
