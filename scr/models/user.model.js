@@ -1,21 +1,15 @@
-const  mongoose = require("mongoose")
-const { use } = require("../app")
+const mongoose = require("mongoose")
 
-
-const userSchema =new mongoose.Schema({
+const userSchema = new mongoose.Schema({
     email:{
         type:String,
         required:true,
         trim:true,
-        lowercase:true,
-         
-
+        lowercase:true
     },
     name:{
         type:String,
-        required:true,
-
-
+        required:true
     },
     pass:{
         type:String,
@@ -23,13 +17,8 @@ const userSchema =new mongoose.Schema({
         minlength:6,
         select:false
     }
-
-
 },{
-    timestamps:ture
+    timestamps:true
 })
 
-const usermodel=userSchema.model("user",userSchema)
-
-
-module.exports=usermodel
+module.exports = mongoose.model("User", userSchema)
