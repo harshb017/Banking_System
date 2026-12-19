@@ -5,7 +5,7 @@ const User = require("../models/user.model")
 async function addUser(req, res) {
     const { name, email, pass } = req.body ?? {}
 
-    if (!name || !email || typeof pass !== "string" || pass.length < 6) {
+    if (!name || !email ) {
         return res.status(400).json({ message: "Name, email, and a password of at least 6 characters are required." })
     }
 
@@ -24,7 +24,7 @@ async function addUser(req, res) {
 }
 
 async function loginUser(req, res) {
-    const { email, pass } = req.body ?? {}
+    const { email, pass } = req.body 
 
     if (typeof email !== "string" || typeof pass !== "string" || !email || !pass) {
         return res.status(400).json({ message: "Email and password are required." })
